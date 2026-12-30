@@ -277,14 +277,22 @@ const liveNews = () => {
 
 const SCREENS = {
   home() {
+    const t = totals();
     const fav = (ui.fav ? st.watch : st.recent).map(stock).filter(Boolean).slice(0, 3);
     const up = S.filter(s => s.changeRate > 0).length, dn = S.filter(s => s.changeRate < 0).length;
-    return `<div class="scroll home-scroll" data-keep="home"><header class="home-hd"><div class="hd-row"><button data-a="menu" aria-label="메뉴">${I.back}</button><span class="sp"></span>${modes()}<button data-a="service" data-i="알림" aria-label="알림">${I.bell}</button><button data-a="go" data-s="settings" aria-label="설정">${I.more}</button></div>
+    return `<div class="scroll home-scroll" data-keep="home"><header class="home-hd"><div class="hd-row"><button data-a="menu" aria-label="메뉴">${I.back}</button><span class="sp"></span><button data-a="service" data-i="알림" aria-label="알림">${I.bell}</button><button data-a="go" data-s="settings" aria-label="설정">${I.more}</button></div>
       <div class="home-tabs"><span class="on">주식</span><button data-a="service" data-i="커뮤니티">커뮤니티</button><button data-a="group" data-i="2">상품</button><button data-a="service" data-i="혜택">혜택</button></div>
       </header><div class="home-search"><button class="sbar" data-a="search" aria-label="종목명, 종목코드 검색">${I.search}</button></div>
     <div class="home-body">
       <div class="mk-row"><span class="tg">🇰🇷</span><span class="dot"></span>${market()}<button class="ev" data-a="trialStart">계좌 종류 알아보기 <b>안내</b></button></div>
-      <button class="card asset" data-a="go" data-s="account"><span class="wallet"><i></i>${I.search}</span><span>내 자산 확인하기</span>${I.next}</button>
+      <button class="card asset num" data-a="go" data-s="account">
+        <span class="summary">
+          <span class="k">내 자산 현황</span>
+          <span class="v">${F(t.all)}원</span>
+          <span class="p">평가손익 <span class="${cls(t.pl)}">${sign(t.pl)}${F(Math.abs(t.pl))}원 (${pct(t.r)})</span></span>
+        </span>
+        <span class="wallet" aria-hidden="true"><i></i>${I.search}</span>${I.next}
+      </button>
       <button class="live" data-a="news" id="liveNews">${liveNews()}</button>
       <section class="card"><div class="c-hd">지금 이 순간<button class="rt" data-a="reload" aria-label="새로고침">${I.refresh}</button></div>
         <div class="chips hs" data-keep="chips">${RANK.map((r, i) => `<button class="chip ${i === ui.rank ? 'on' : ''}" data-a="ui" data-k="rank" data-i="${i}">${r}</button>`).join('')}</div>
@@ -341,7 +349,7 @@ const SCREENS = {
   account() {
     const t = totals(), tabs = ['잔고', '거래내역', '입출금'];
     const head = `<div class="acc num"><div class="no"><span>${esc(st.user)} · 1234-0001</span></div><div class="l">총 자산</div><div class="big">${F(t.all)}원</div><div class="pl ${cls(t.pl)}">${sign(t.pl)}${F(Math.abs(t.pl))}원 (${pct(t.r)})</div>
-      <div class="g"><div>매입금액<b>${F(t.buy)}</b></div><div>평가금액<b>${F(t.ev)}</b></div><div>예수금<b>${F(st.cash)}</b></div><div>보유종목<b>${st.hold.length}종목</b></div></div><div class="bt"><button data-a="cash" data-i="1">예수금 충전</button><button data-a="cash" data-i="0">예수금 차감</button></div></div>`;
+      <div class="g"><div>매입금액<b>${F(t.buy)}</b></div><div>평가금액<b>${F(t.ev)}</b></div><div>예수금<b>${F(st.cash)}</b></div><div>보유종목<b>${st.hold.length}종목</b></div></div><button class="bt" data-a="cash" data-i="1">예수금 충전</button></div>`;
     const list = `<table class="tb h num"><tr><th>종목명<br>수량</th><th>평가손익<br>수익률</th><th>평균매입가<br>현재가</th></tr>${st.hold.map(h => { const s = stock(h.c), p = s ? s.price : h.ap, pl = (p - h.ap) * h.q; return `<tr data-a="sheet" data-c="${h.c}"><td class="two">${assetName(h.c,h.n,F(h.q)+"주")}</td><td class="two ${cls(pl)}"><b>${sign(pl)}${F(Math.abs(pl))}</b><br>${pct((p / h.ap - 1) * 100)}</td><td class="two">${F(h.ap)}<br>${F(p)}</td></tr>`; }).join('')}</table>${st.hold.length ? '' : '<div class="empty">보유 종목이 없습니다</div>'}`;
     return `${tabsHd(tabs, ui.acc, 'atab')}<div class="scroll work" data-keep="acc${ui.acc}">${ui.acc === 0 ? head + list : ui.acc === 1 ? accountHistory() : txTable(st.tx.filter(x => x.code === 'CASH'))}</div>${foot('account')}`;
   },

@@ -91,10 +91,11 @@ svg{display:block}
 .mk-row .dot{width:6px;height:6px;border-radius:50%;background:var(--cta)}
 .mk-row .ev{margin-left:auto;color:var(--mint);font-weight:800;box-shadow:inset 0 -7px 0 #e5d9ff}
 .card{background:var(--card);border-radius:22px;padding:20px;margin-bottom:12px}
-.asset{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px}
+.asset{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 20px}
+.asset .summary{display:grid;flex:1;min-width:0}
 .asset .k{font-size:12.5px;color:var(--t2);font-weight:600}
 .asset .v{margin-top:2px;font-size:21px;font-weight:800}
-.asset .p{margin-top:2px;font-size:12.5px;font-weight:700}
+.asset .p{margin-top:2px;font-size:12.5px;font-weight:700;color:var(--t2)}
 .live{display:flex;align-items:center;gap:8px;width:100%;height:44px;padding:0 14px;border-radius:22px;background:#fff;margin-bottom:12px;font-size:13px;font-weight:700;text-align:left}
 .live .tag{display:flex;align-items:center;gap:4px;flex:none;color:var(--mint)}
 .live .n{flex:none;color:var(--mint)}
@@ -247,9 +248,7 @@ svg{display:block}
 .acc .pl{font-size:14px;font-weight:700;margin-bottom:12px}
 .acc .g{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:12.5px}
 .acc .g div{display:flex;justify-content:space-between;height:27px;align-items:center;color:var(--t2)}.acc .g b{color:var(--t1)}
-.acc .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.acc .bt button{height:40px;border-radius:4px;font-size:13.5px;font-weight:700;background:#f1effc;color:var(--brand)}
-.acc .bt button:first-child{background:var(--brand);color:#fff}
+.acc .bt{width:100%;margin-top:12px;height:40px;border-radius:4px;font-size:13.5px;font-weight:700;background:var(--brand);color:#fff}
 .two{line-height:1.45}.two small{font-size:11.5px;color:var(--t2)}
 .tb.h td{height:52px}
 .empty{padding:56px 20px;text-align:center;color:var(--t3);font-size:13px;line-height:1.7}
@@ -333,9 +332,9 @@ svg{display:block}
 .mk-row .tg{height:28px;padding:0 7px;font-size:17px}
 .mk-row .ev{color:#7246ca}
 .mk-row .ev b{display:inline-block;transform:rotate(-7deg);background:#adf2d1;border:1px dashed #52ba87;border-radius:5px;font-size:11px;line-height:20px;padding:0 5px;color:#196b48;margin-left:4px}
-.asset{height:88px;justify-content:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-.7px}
 .asset>.ic{height:16px;width:16px;color:#999}
 .wallet{position:relative;width:43px;height:38px;border-radius:12px;background:linear-gradient(145deg,#f4eefb,#cbc8de);margin-right:5px;transform:rotate(-10deg);box-shadow:inset 0 -4px 4px #8b78b71a}
+@media(max-width:375px){.asset .wallet{display:none}}
 .wallet i{position:absolute;left:6px;top:-6px;width:30px;height:12px;border-radius:4px;background:linear-gradient(#cec8eb,#f0edfb);transform:rotate(6deg)}
 .wallet .ic{position:absolute;right:-5px;bottom:-4px;width:28px;height:28px;color:#7038bc;filter:drop-shadow(0 2px 1px #6926a81a)}
 .wallet svg{stroke-width:3.5;fill:#ffffff99}
@@ -439,8 +438,10 @@ svg{display:block}
 .pin-head .home-body .srow:first-of-type{margin-top:2px}
 .pin-head .home-body .c-hd{margin-bottom:16px}
 @media(min-height:727px){
- .pin-head .asset{display:flex;height:clamp(38px,calc(100dvh - 706px - var(--safe-b) - var(--safe-t)),88px);padding:0;overflow:hidden}
- .pin-head .wallet{scale:.72}
+ .pin-head .asset{display:flex;min-height:clamp(38px,calc(100dvh - 706px - var(--safe-b) - var(--safe-t)),88px);padding-block:0}
+ .pin-head .summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .pin-head .v{font-size:16px;margin:0}
+ .pin-head .p,.pin-head .wallet{display:none}
 }
 
 /* 종목·상품 서비스 공통 화면 */
