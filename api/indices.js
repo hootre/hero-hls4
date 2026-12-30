@@ -73,6 +73,27 @@ module.exports = async (req, res) => {
       });
     } catch(e) {}
 
+    // 3) 폴백: 세계증시 페이지에서 못 가져온 해외지수는 네이버 증권 API로 조회
+    const fallback = [
+      { code: '.IXIC', name: '나스닥' },
+      { code: '.DJI', name: '다우' },
+      { code: '.INX', name: 'S&P500' }
+    ].filter(f => !indices.some(i => i.name === f.name));
+    const toNum = v => parseFloat(String(v || '0').replace(/,/g, '')) || 0;
+    const extra = await Promise.all(fallback.map(async f => {
+      try {
+        const d = await fetchJson('https://api.stock.naver.com/index/' + f.code + '/basic');
+        if (!d.closePrice) return null;
+        return {
+          name: f.name,
+          value: toNum(d.closePrice),
+          change: toNum(d.compareToPreviousClosePrice),
+          changeRate: toNum(d.fluctuationsRatio)
+        };
+      } catch (e) { return null; }
+    }));
+    extra.filter(Boolean).forEach(x => indices.push(x));
+
     res.status(200).json({ success: true, data: indices });
   } catch (e) {
     console.error('지수 에러:', e.message);

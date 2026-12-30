@@ -7,6 +7,8 @@ const CODES = [
   '277810','145020','328130','041510','293490','263750'
 ];
 
+const num = v => parseInt(String(v || '0').replace(/,/g, '')) || 0;
+
 function fetchPrices() {
   return new Promise((resolve, reject) => {
     const url = 'https://polling.finance.naver.com/api/realtime/domestic/stock/' + CODES.join(',');
@@ -23,7 +25,11 @@ function fetchPrices() {
             change: parseInt((s.compareToPreviousClosePrice || '0').replace(/,/g, '')),
             changeRate: parseFloat(s.fluctuationsRatio),
             direction: s.compareToPreviousPrice.code,
-            market: s.stockExchangeType.name
+            market: s.stockExchangeType.name,
+            open: num(s.openPrice),
+            high: num(s.highPrice),
+            low: num(s.lowPrice),
+            volume: num(s.accumulatedTradingVolume)
           }));
           resolve(stocks);
         } catch (e) {

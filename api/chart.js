@@ -20,8 +20,8 @@ function fetchChart(symbol, timeframe, startTime, endTime) {
         try {
           // Response is JS array format, not pure JSON
           // Remove trailing whitespace and parse
-          const cleaned = data.trim().replace(/'/g, '"');
-          const rows = eval(cleaned); // safe: server-side, known source
+          const cleaned = data.trim().replace(/'/g, '"').replace(/,\s*]/g, ']');
+          const rows = cleaned ? JSON.parse(cleaned) : [];
           if (!rows || rows.length < 2) {
             resolve([]);
             return;
@@ -33,11 +33,11 @@ function fetchChart(symbol, timeframe, startTime, endTime) {
             if (!r || !r[0]) continue;
             result.push({
               date: r[0].trim(),
-              open: parseInt(r[1]),
-              high: parseInt(r[2]),
-              low: parseInt(r[3]),
-              close: parseInt(r[4]),
-              volume: parseInt(r[5])
+              open: r[1] == null ? null : Number(r[1]),
+              high: r[2] == null ? null : Number(r[2]),
+              low: r[3] == null ? null : Number(r[3]),
+              close: r[4] == null ? null : Number(r[4]),
+              volume: r[5] == null ? null : Number(r[5])
             });
           }
           resolve(result);
@@ -54,7 +54,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
 
   const { symbol, period } = req.query;
-  if (!symbol) {
+  if (!symbol || !/^[A-Za-z0-9]{1,12}$/.test(symbol)) {
     return res.status(400).json({ success: false, error: 'symbol required' });
   }
 
@@ -82,6 +82,14 @@ module.exports = async (req, res) => {
       case '1y':
         timeframe = 'day';
         startTime = getDateStr(365);
+        break;
+      case 'week':
+        timeframe = 'week';
+        startTime = getDateStr(365 * 4);
+        break;
+      case 'month':
+        timeframe = 'month';
+        startTime = getDateStr(365 * 12);
         break;
       default:
         timeframe = 'day';

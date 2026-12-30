@@ -70,6 +70,24 @@ module.exports = async (req, res) => {
       }
     }
 
+    // 폴백 2: PC 페이지 구조가 바뀐 경우 모바일 증권 뉴스 API 사용
+    if (news.length === 0) {
+      const body = await fetchPage('https://m.stock.naver.com/api/news/list?category=mainnews&page=1&pageSize=30');
+      const clean = t => String(t || '').replace(/<[^>]+>/g, '')
+        .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      JSON.parse(body).forEach(n => {
+        if (!n.tit || !n.oid || !n.aid) return;
+        const d = String(n.dt || '');
+        news.push({
+          title: clean(n.tit),
+          url: `https://n.news.naver.com/mnews/article/${n.oid}/${n.aid}`,
+          summary: clean(n.subcontent).substring(0, 120),
+          source: clean(n.ohnm),
+          date: d.length >= 12 ? `${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)} ${d.slice(8,10)}:${d.slice(10,12)}` : ''
+        });
+      });
+    }
+
     res.status(200).json({ success: true, data: news, count: news.length });
   } catch (e) {
     console.error('뉴스 에러:', e.message);

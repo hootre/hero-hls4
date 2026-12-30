@@ -1,0 +1,212 @@
+[
+  {
+    "key": "000270",
+    "name": "기아",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/000270.png",
+    "file": "assets/stocks/000270.png"
+  },
+  {
+    "key": "000660",
+    "name": "SK하이닉스",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/000660.png",
+    "file": "assets/stocks/000660.png"
+  },
+  {
+    "key": "003550",
+    "name": "LG",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/003550.png",
+    "file": "assets/stocks/003550.png"
+  },
+  {
+    "key": "003670",
+    "name": "포스코퓨처엠",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/003670.png",
+    "file": "assets/stocks/003670.png"
+  },
+  {
+    "key": "005380",
+    "name": "현대차",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/005380.png",
+    "file": "assets/stocks/005380.png"
+  },
+  {
+    "key": "005490",
+    "name": "POSCO홀딩스",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/005490.png",
+    "file": "assets/stocks/005490.png"
+  },
+  {
+    "key": "005930",
+    "name": "삼성전자",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/005930.png",
+    "file": "assets/stocks/005930.png"
+  },
+  {
+    "key": "006400",
+    "name": "삼성SDI",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/006400.png",
+    "file": "assets/stocks/006400.png"
+  },
+  {
+    "key": "012330",
+    "name": "현대모비스",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/012330.png",
+    "file": "assets/stocks/012330.png"
+  },
+  {
+    "key": "028260",
+    "name": "삼성물산",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/028260.png",
+    "file": "assets/stocks/028260.png"
+  },
+  {
+    "key": "032830",
+    "name": "삼성생명",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/032830.png",
+    "file": "assets/stocks/032830.png"
+  },
+  {
+    "key": "034730",
+    "name": "SK",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/034730.png",
+    "file": "assets/stocks/034730.png"
+  },
+  {
+    "key": "035420",
+    "name": "NAVER",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/035420.png",
+    "file": "assets/stocks/035420.png"
+  },
+  {
+    "key": "035720",
+    "name": "카카오",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/035720.png",
+    "file": "assets/stocks/035720.png"
+  },
+  {
+    "key": "041510",
+    "name": "에스엠",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/041510.png",
+    "file": "assets/stocks/041510.png"
+  },
+  {
+    "key": "051910",
+    "name": "LG화학",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/051910.png",
+    "file": "assets/stocks/051910.png"
+  },
+  {
+    "key": "055550",
+    "name": "신한지주",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/055550.png",
+    "file": "assets/stocks/055550.png"
+  },
+  {
+    "key": "066570",
+    "name": "LG전자",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/066570.png",
+    "file": "assets/stocks/066570.png"
+  },
+  {
+    "key": "068270",
+    "name": "셀트리온",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/068270.png",
+    "file": "assets/stocks/068270.png"
+  },
+  {
+    "key": "086520",
+    "name": "에코프로",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/086520.png",
+    "file": "assets/stocks/086520.png"
+  },
+  {
+    "key": "105560",
+    "name": "KB금융",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/105560.png",
+    "file": "assets/stocks/105560.png"
+  },
+  {
+    "key": "145020",
+    "name": "휴젤",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/145020.png",
+    "file": "assets/stocks/145020.png"
+  },
+  {
+    "key": "196170",
+    "name": "알테오젠",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/196170.png",
+    "file": "assets/stocks/196170.png"
+  },
+  {
+    "key": "247540",
+    "name": "에코프로비엠",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/247540.png",
+    "file": "assets/stocks/247540.png"
+  },
+  {
+    "key": "263750",
+    "name": "펄어비스",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/263750.png",
+    "file": "assets/stocks/263750.png"
+  },
+  {
+    "key": "277810",
+    "name": "레인보우로보틱스",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/277810.png",
+    "file": "assets/stocks/277810.png"
+  },
+  {
+    "key": "293490",
+    "name": "카카오게임즈",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/293490.png",
+    "file": "assets/stocks/293490.png"
+  },
+  {
+    "key": "328130",
+    "name": "루닛",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/328130.png",
+    "file": "assets/stocks/328130.png"
+  },
+  {
+    "key": "373220",
+    "name": "LG에너지솔루션",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/373220.png",
+    "file": "assets/stocks/373220.png"
+  },
+  {
+    "key": "403870",
+    "name": "HPSP",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/kr/403870.png",
+    "file": "assets/stocks/403870.png"
+  },
+  {
+    "key": "AAPL",
+    "name": "애플",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/us/AAPL.png",
+    "file": "assets/stocks/AAPL.png"
+  },
+  {
+    "key": "AMZN",
+    "name": "아마존",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/us/AMZN.png",
+    "file": "assets/stocks/AMZN.png"
+  },
+  {
+    "key": "MSFT",
+    "name": "마이크로소프트",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/us/MSFT.png",
+    "file": "assets/stocks/MSFT.jpg"
+  },
+  {
+    "key": "NVDA",
+    "name": "엔비디아",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/us/NVDA.png",
+    "file": "assets/stocks/NVDA.png"
+  },
+  {
+    "key": "TSLA",
+    "name": "테슬라",
+    "source": "https://file.alphasquare.co.kr/media/images/stock_logo/us/TSLA.png",
+    "file": "assets/stocks/TSLA.png"
+  }
+]
